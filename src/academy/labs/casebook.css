@@ -1,0 +1,128 @@
+.cb-grid {
+  display: grid;
+  grid-template-columns: clamp(212px, 20.5%, 262px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(26px, 3.3vw, 53px);
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.cb-index {
+  position: sticky;
+  top: calc(var(--bar) + 17px);
+  display: grid;
+  gap: 3px;
+  max-height: calc(100dvh - var(--bar) - 40px);
+  overflow: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+.cb-index a {
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  padding: 11px 12px;
+  color: #454e5a;
+  line-height: 1.58;
+}
+.cb-index a > div {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1px 10px;
+}
+.cb-index a b {
+  font-size: 0.943rem;
+  font-weight: 600;
+}
+.cb-index span {
+  font-size: 0.81rem;
+  color: var(--muted);
+  font-weight: 450;
+}
+.cb-index a[aria-current] {
+  color: var(--rust);
+  background: var(--peach);
+}
+.cb-index a[aria-current] span {
+  color: #8b462d;
+}
+.cb-article {
+  min-width: 0;
+}
+.cb-article h2 {
+  font-weight: 680;
+  font-size: clamp(1.35rem, 2.1vw, 1.68rem);
+  margin: 8px 0 21px;
+}
+.cb-kicker {
+  color: #ad431f;
+  font-weight: 610;
+  font-size: 0.94rem;
+}
+.cb-sample-title {
+  font-size: 0.85rem;
+  color: #5e6671;
+  font-weight: 580;
+  display: block;
+  margin-bottom: 14px;
+}
+.cb-worksheet {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 23px 0 13px;
+  padding: 6px 0 9px;
+}
+.cb-worksheet summary {
+  font-weight: 610;
+  line-height: 1.6;
+  cursor: pointer;
+  padding-block: 10px;
+}
+.cb-worksheet .lb-reflect {
+  margin-bottom: 18px;
+}
+@media (hover: hover) {
+  .cb-index a:hover {
+    background: #f5f6f8;
+  }
+  .cb-worksheet summary:hover {
+    color: var(--rust);
+  }
+}
+
+.cb-mobile-chooser {
+  display: none;
+}
+@media (max-width: 896px) {
+  .cb-grid {
+    display: block;
+    padding-top: 12px;
+  }
+  .cb-index {
+    display: none;
+  }
+  .cb-mobile-chooser {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+  .cb-mobile-chooser span {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-weight: 540;
+  }
+  .cb-mobile-chooser .ds-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+    min-height: 44px;
+  }
+  .cb-article h2 {
+    margin: 7px 0 16px;
+  }
+}

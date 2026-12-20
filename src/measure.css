@@ -1,0 +1,126 @@
+.measure {
+  max-width: 770px;
+  margin: 0 auto;
+}
+.measure-box {
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 50px);
+  border: 1px solid var(--line);
+  background: white;
+  margin-bottom: 18px;
+}
+.measure-box h2 {
+  margin: 12px 0 20px;
+  font-size: 1.5rem;
+}
+.measure-box p {
+  margin: 10px 0;
+}
+.measure-box .btn {
+  margin-top: 16px;
+}
+.price-table {
+  margin-top: 20px;
+}
+.price-table button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 13px 4px;
+  flex-wrap: wrap;
+}
+.price-table button:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.price-table button:hover {
+  background: #f6f6f0;
+}
+.price-table b {
+  font-variant-numeric: tabular-nums;
+  color: #236959;
+}
+.price-table.layout-B button {
+  justify-content: space-between;
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 20px;
+}
+.score-grid > div {
+  padding: 20px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+.score-grid p {
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+.score-grid dl {
+  margin-bottom: 0;
+}
+.score-grid .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.score-grid dl div {
+  padding: 6px 0;
+  font-size: 0.94rem;
+}
+.score-grid dd {
+  margin: 0;
+  font-weight: bold;
+}
+.measure-summary h3 {
+  margin-top: 24px;
+}
+.measure-summary p {
+  line-height: 1.9;
+  color: #53534f;
+}
+.measure-history {
+  margin-top: 15px;
+  font-size: 0.92rem;
+}
+.measure-history summary {
+  padding: 12px 0;
+  font-weight: bold;
+}
+.measure-history div {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.measure-entry {
+  margin: 0 0 32px;
+  padding: 22px 30px;
+  gap: 22px;
+  border-radius: 14px;
+  background: #e6efe8;
+}
+.measure-entry p {
+  margin-top: 4px;
+  color: #455349;
+  font-size: 0.95rem;
+}
+.measure-entry svg:last-child {
+  margin-left: auto;
+}
+.special {
+  margin-bottom: 18px;
+}
+@media (max-width: 540px) {
+  .measure-entry {
+    padding: 19px;
+    gap: 12px;
+  }
+  .measure-entry > svg:first-child {
+    display: none;
+  }
+  .measure-box h2 {
+    font-size: 1.25rem;
+  }
+}

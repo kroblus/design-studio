@@ -1,0 +1,244 @@
+.review .ip-launch.rv-link {
+  font-size: 0.86rem;
+  padding: 5px 6px;
+  min-height: 35px;
+  gap: 6px;
+}
+.review .ip-dialog {
+  container: inspector / inline-size;
+}
+.review .ip-dialog :is(.ds-btn, button) {
+  flex-shrink: 1;
+}
+.ip-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 32px;
+  line-height: 1.65;
+  align-items: start;
+}
+.ip-layout > *,
+.ip-hex,
+.ip-result > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ip-dialog .ds-dbody > .ds-segment {
+  margin-bottom: 14px;
+}
+.ip-info {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: #485361;
+}
+.ip-board {
+  border: 1px solid var(--line);
+  padding: 17px;
+  max-height: 57dvh;
+  background: #f2f4f7;
+  overflow: auto;
+  border-radius: 10px;
+}
+.ip-photo {
+  position: relative;
+  display: block;
+  cursor: crosshair !important;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+}
+.ip-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ip-marker {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #b43503;
+  pointer-events: none;
+}
+.ip-marker svg {
+  filter: drop-shadow(0 1px white) drop-shadow(0 -1px white);
+}
+.ip-marker b {
+  position: absolute;
+  font-size: 12px;
+  bottom: 18px;
+  border: 1.5px solid white;
+  background: #b43910;
+  color: white;
+  line-height: 20px;
+  width: 23px;
+  text-align: center;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0003;
+}
+.ip-marker.ip-1 {
+  color: #1c4ab4;
+}
+.ip-1 b {
+  background: #234499;
+}
+.ip-hint,
+.ip-log {
+  font-size: 0.89rem;
+  line-height: 1.7;
+  color: #555f6f;
+  margin: 0.9em 0;
+}
+.ip-controls > .ds-segment {
+  display: flex;
+}
+.ip-controls > .ds-segment button {
+  min-height: 38px;
+}
+.ip-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.ip-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid #d9dfea;
+  text-align: left;
+  font-size: 0.91rem;
+}
+.ip-result[aria-pressed='true'] {
+  border-color: #ca430b;
+  box-shadow: 0 0 0 1px #ca430b;
+}
+.ip-loupe {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  width: 75px;
+  flex: none;
+  max-width: 40%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #edeff5;
+}
+.ip-loupe img {
+  image-rendering: pixelated;
+  width: 100%;
+  display: block;
+}
+.ip-loupe:has(img):after {
+  content: '';
+  position: absolute;
+  display: block;
+  width: calc(100% / 15);
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 1px white,
+    0 0 0 2px black;
+}
+.ip-hex {
+  font:
+    500 0.88rem/1.6 ui-monospace,
+    monospace;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #454e5d;
+  margin-top: 5px;
+}
+.ip-hex i {
+  height: 14px;
+  width: 14px;
+  flex: none;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #151f3926;
+}
+.ip-readout {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f3f5f7;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.ip-readout strong {
+  font-size: 1.22em;
+  font-weight: 690;
+}
+.ip-calibrate {
+  display: block;
+  font-size: 0.94rem;
+}
+.ip-calibrate .ds-input {
+  margin-top: 7px;
+  max-width: 100%;
+  font-size: 1rem;
+}
+.ip-css {
+  color: var(--green);
+  font-weight: 580;
+  margin-top: 8px;
+}
+.ip-log {
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+}
+.ip-controls .ds-actions {
+  margin-top: 14px;
+}
+@container inspector (max-width:48rem) {
+  .ip-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ip-board {
+    max-height: 40dvh;
+  }
+  .ip-points {
+    margin-top: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ip-result {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+  .ip-loupe {
+    max-width: 100%;
+    width: 60px;
+  }
+  .ip-hex {
+    font-size: 0.82rem;
+  }
+}
+@container inspector (max-width:17rem) {
+  .ip-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ip-result {
+    flex-direction: row;
+  }
+  .ip-loupe {
+    max-width: 35%;
+  }
+  .ip-readout {
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 486px) {
+  .review .rv-image-tools:has(.ip-launch) > b {
+    display: none;
+  }
+  .review .ip-launch {
+    margin-right: auto;
+  }
+}

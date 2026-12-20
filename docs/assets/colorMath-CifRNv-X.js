@@ -1,0 +1,1 @@
+function e(e){return`#`+e.map(e=>e.toString(16).padStart(2,`0`)).join(``).toUpperCase()}function t(e){let[t,n,r]=e.map(e=>{let t=e/255;return t<=.04045?t/12.92:((t+.055)/1.055)**2.4});return .2126*t+.7152*n+.0722*r}function n(e,n){let r=t(e),i=t(n);return(Math.max(r,i)+.05)/(Math.min(r,i)+.05)}export{e as n,t as r,n as t};

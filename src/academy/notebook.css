@@ -1,0 +1,465 @@
+.nb-page {
+  max-width: 1160px;
+}
+.nb-page .ds-intro {
+  margin-bottom: 24px;
+}
+.nb-layout {
+  display: grid;
+  grid-template-columns: clamp(210px, 22%, 252px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(30px, 5.6vw, 90px);
+}
+.nb-layout > aside {
+  position: sticky;
+  top: calc(var(--bar) + 24px);
+}
+.nb-nav {
+  display: grid;
+  gap: 4px;
+}
+.nb-nav a,
+.nb-shortcuts a,
+.nb-next,
+.nb-unit,
+.nb-all summary,
+.nb-row-link,
+.nb-row-link > a,
+.nb-row-link > button:not(.ds-icon),
+.nb-row-label,
+.nb-row-link span,
+.nb-rubric label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nb-nav a,
+.nb-shortcuts a {
+  padding: 13px 14px;
+  min-height: 44px;
+  font-weight: 560;
+  color: #505661;
+  border-radius: 8px;
+}
+.nb-nav a[aria-current] {
+  background: var(--peach);
+  color: var(--rust);
+  font-weight: 640;
+}
+.nb-shortcuts {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.nb-shortcuts a {
+  font-size: 0.93rem;
+  font-weight: 490;
+}
+.nb-shortcuts p {
+  margin: 9px 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.82;
+}
+.nb-body {
+  min-width: 0;
+}
+.nb-body h2 {
+  font-size: 1.295rem;
+  font-weight: 655;
+  margin: 0;
+}
+.nb-body > .ds-between {
+  margin-bottom: 10px;
+}
+.nb-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+  margin-bottom: 11px;
+}
+.nb-figures > div {
+  padding: 0 clamp(17px, 2vw, 32px);
+  border-left: 1px solid var(--line);
+}
+.nb-figures > div:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+.nb-figures > div:last-child {
+  padding-right: 0;
+}
+.nb-figures span {
+  display: block;
+  font-size: 0.98rem;
+  color: #555e6d;
+}
+.nb-figures strong {
+  display: block;
+  font-size: 1.78rem;
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.nb-figures small {
+  font-weight: 450;
+  font-size: 0.92rem;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.nb-figures progress {
+  width: 100%;
+  height: 5px;
+  display: block;
+  margin-top: 12px;
+  background: #eceef1;
+  appearance: none;
+  border: none;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.nb-figures progress::-webkit-progress-bar {
+  background: #eceef1;
+}
+.nb-figures progress::-webkit-progress-value {
+  background: #df551e;
+}
+.nb-figures progress::-moz-progress-bar {
+  background: #df551e;
+}
+.nb-next {
+  margin: 20px 0 30px;
+  background: #fff3eb;
+  color: #79391e;
+  padding: 18px 20px;
+  border-radius: 10px;
+  gap: 18px;
+}
+.nb-next > div {
+  flex: 1;
+}
+.nb-next span {
+  display: block;
+  font-size: 0.86rem;
+}
+.nb-next b {
+  display: block;
+  color: #492c21;
+  margin-top: 4px;
+  font-size: 1.12rem;
+  font-weight: 620;
+}
+.nb-row {
+  border-bottom: 1px solid var(--line);
+}
+.nb-row-link {
+  gap: 13px;
+}
+.nb-row-link > a,
+.nb-row-link > button:not(.ds-icon) {
+  flex: 1;
+  justify-content: space-between;
+  text-align: left;
+  padding: 16px 0;
+}
+.nb-row-label {
+  flex: 1;
+}
+.nb-row-label b {
+  font-weight: 580;
+  font-size: 0.987rem;
+}
+.nb-row-label small {
+  font-size: 0.817rem;
+  min-width: 3.2em;
+  background: #f1f3f6;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.26em 0.5em;
+  border-radius: 5px;
+  color: #4a5568;
+  flex: none;
+}
+.nb-row-link span {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 0.84rem;
+  gap: 6px;
+}
+.nb-row-details {
+  margin-left: calc(3.2em + 3px);
+  margin-bottom: 10px;
+}
+.nb-row-details .ds-actions {
+  margin-top: 9px;
+  font-size: 0.916rem;
+}
+.nb-fragment,
+.nb-sample > p {
+  line-height: 1.8;
+  color: #444e5b;
+  font-size: 0.96rem;
+  white-space: pre-wrap;
+}
+.nb-fragment:not(.full) {
+  max-height: 5.4em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.nb-all {
+  margin-top: 26px;
+}
+.nb-all h2 {
+  margin-bottom: 10px;
+}
+.nb-all details {
+  border-bottom: 1px solid var(--line);
+}
+.nb-all summary {
+  padding: 11px 0;
+  list-style: none;
+  font-size: 0.98rem;
+}
+.nb-all summary:after {
+  content: '＋';
+  color: #596273;
+  font-size: 1.14rem;
+}
+.nb-all details[open] summary:after {
+  content: '−';
+}
+.nb-all summary b {
+  flex: 1;
+  font-weight: 580;
+}
+.nb-all summary span:last-child {
+  font-size: 0.88rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nb-all details > p {
+  margin: 2px 0 10px 28px;
+  font-size: 0.935rem;
+}
+.nb-unit {
+  margin: 4px 0 4px 28px;
+  padding: 8px;
+  font-size: 0.94rem;
+}
+.nb-unit div {
+  flex: 1;
+}
+.nb-unit > svg:first-child {
+  color: var(--green);
+}
+.nb-empty {
+  padding: 18px;
+  border-radius: 8px;
+  background: var(--soft);
+  margin: 12px 0;
+  line-height: 1.82;
+  color: var(--sub);
+}
+.nb-filter {
+  margin-bottom: 13px;
+}
+.nb-filter .ds-search {
+  flex: 1;
+  min-width: 155px;
+}
+.nb-skills > p,
+.nb-storage p {
+  margin: 10px 0 15px;
+}
+.nb-skills .ds-tags {
+  margin-bottom: 17px;
+}
+.nb-skills-nav button {
+  gap: 7px;
+}
+.nb-skills .ds-prompt {
+  margin: 15px 0;
+}
+.nb-sample {
+  background: #f5f7fa;
+  padding: 14px 18px;
+  margin: 10px 0;
+  border-radius: 7px;
+}
+.nb-sample .ds-between {
+  justify-content: flex-start;
+  gap: 6px 16px;
+  font-size: 0.91rem;
+  margin-bottom: 6px;
+  color: #505d69;
+}
+.nb-sample b {
+  font-weight: 590;
+}
+.nb-rubric label {
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.7;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  cursor: pointer;
+}
+.nb-rubric input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 5px 0 0;
+}
+.nb-rubric b {
+  font-weight: 600;
+}
+.nb-rubric span {
+  display: block;
+  color: #515968;
+  font-size: 0.94rem;
+}
+.nb-time {
+  display: inline-block;
+  font-size: 0.84rem;
+  color: #5c6470;
+  margin: 8px 12px;
+}
+.nb-storage h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+  margin-top: 24px;
+}
+.nb-storage .ds-info {
+  margin-top: 14px;
+}
+@media (hover: hover) {
+  .nb-nav a:not([aria-current]):hover,
+  .nb-shortcuts a:hover,
+  .nb-unit:hover {
+    background: var(--soft);
+  }
+  .nb-row-link a:hover b,
+  .nb-row-link button:hover b,
+  .nb-all summary:hover {
+    color: var(--rust);
+  }
+}
+@media (max-width: 896px) {
+  .nb-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .nb-layout > aside {
+    display: contents;
+  }
+  .nb-shortcuts {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 15px;
+    border-top: 1px solid var(--line);
+    margin: 0;
+    padding-top: 9px;
+  }
+  .nb-shortcuts a,
+  .nb-shortcuts p {
+    margin: 0;
+    padding: 4px 0;
+  }
+  .nb-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nb-nav a {
+    min-height: 40px;
+    padding: 7px 11px;
+    background: var(--soft);
+    font-size: 0.92rem;
+    gap: 7px;
+  }
+  .nb-figures {
+    padding: 14px 0;
+  }
+  .nb-figures strong {
+    font-size: 1.54rem;
+  }
+  .nb-figures > div {
+    padding: 0 13px;
+  }
+  .nb-figures span {
+    font-size: 0.9rem;
+  }
+  .nb-page .ds-intro {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 565px) {
+  .nb-row-link > a,
+  .nb-row-link > button:not(.ds-icon) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 0;
+  }
+  .nb-row-link span {
+    margin-left: 55px;
+  }
+  .nb-row-link span svg {
+    display: none;
+  }
+  .nb-row-details {
+    margin: 0 0 7px;
+  }
+  .nb-nav a {
+    padding: 7px 10px;
+    font-size: 0.88rem;
+  }
+  .nb-nav a svg {
+    display: none;
+  }
+  .nb-all details > p,
+  .nb-unit {
+    margin-left: 0;
+  }
+  .nb-next {
+    padding: 13px 14px;
+    gap: 10px;
+    margin: 13px 0 22px;
+  }
+  .nb-next b {
+    font-size: 1.03rem;
+  }
+  .nb-next svg:first-child {
+    display: none;
+  }
+  .nb-figures > div {
+    padding-inline: 8px;
+  }
+  .nb-figures span,
+  .nb-figures small {
+    font-size: 0.838rem;
+  }
+  .nb-rubric label {
+    gap: 9px;
+  }
+  .nb-rubric label span {
+    margin-top: 4px;
+  }
+  .nb-body h2 {
+    font-size: 1.17rem;
+  }
+  .nb-body .ds-segment button {
+    padding-inline: 10px;
+  }
+  .nb-time {
+    margin-left: 0;
+  }
+}

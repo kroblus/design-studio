@@ -1,0 +1,40 @@
+{
+  "name": "design-studio",
+  "version": "3.0.0",
+  "description": "设计力研习室 · 独立开发者的交互式 UI/UX 课程",
+  "scripts": {
+    "test": "npm run types && npm run content && npm run check && npm run build && npm run test:flows",
+    "dev": "vite",
+    "build": "vite build",
+    "pages": "vite build --outDir docs && node -e \"require('node:fs').writeFileSync('docs/.nojekyll', '')\"",
+    "start": "node server.mjs",
+    "sweep": "node tests/sweep.mjs",
+    "touch": "node tests/touch.mjs",
+    "check": "node tests/check.mjs",
+    "content": "node tests/content.mjs",
+    "types": "tsc --noEmit",
+    "test:flows": "node tests/browser.mjs && node tests/labs.mjs && node tests/review.mjs && node tests/classic.mjs && node tests/compat.mjs && node tests/touch.mjs && node tests/pixels.mjs && node tests/paths.mjs && node tests/firstClick.mjs && node tests/reviewTransfer.mjs",
+    "test:catalog": "node tests/catalog.mjs && node tests/projects.mjs && node tests/terms.mjs",
+    "test:a11y": "node tests/axe.mjs && node tests/axe.mjs --all",
+    "test:all": "npm test && npm run test:catalog && npm run test:a11y && npm run sweep"
+  },
+  "type": "module",
+  "dependencies": {
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}

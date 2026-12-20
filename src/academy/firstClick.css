@@ -1,0 +1,314 @@
+.fc-dialog .fc-body {
+  line-height: 1.72;
+  outline: none;
+  min-width: 0;
+}
+.fc-dialog button {
+  max-width: 100%;
+}
+.fc-dialog .ds-quiet,
+.fc-dialog .ds-btn,
+.fc-dialog .ds-link {
+  flex-shrink: 1;
+}
+.fc-dialog .fc-body p {
+  margin: 0.55em 0;
+}
+.fc-dialog .fc-body h3 {
+  margin: 0 0 0.4em;
+  line-height: 1.5;
+}
+.fc-body p + h3 {
+  margin-top: 1.25em;
+}
+.fc-blind::backdrop {
+  background: #f3f5f7;
+}
+.fc-dialog .fc-first {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.fc-dialog .fc-first,
+.fc-dialog .fc-tools,
+.fc-dialog .fc-heading {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fc-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 38px);
+  align-items: start;
+  min-width: 0;
+}
+.fc-two > * {
+  min-width: 0;
+}
+.fc-dialog .fc-pad {
+  display: block;
+  max-height: 56dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f4f6f8;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  padding: 8px;
+  margin-block: 10px;
+  scrollbar-gutter: stable;
+}
+.fc-image {
+  margin: auto;
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+  overflow: hidden;
+  background: white;
+  line-height: 1;
+}
+.fc-image > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+}
+.fc-dialog .fc-surface {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: none;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  padding: 0;
+  touch-action: manipulation;
+}
+.fc-dialog .fc-surface:focus-visible {
+  outline-offset: -3px;
+}
+.fc-rect,
+.fc-dot,
+.fc-cursor {
+  position: absolute;
+  pointer-events: none;
+}
+.fc-rect {
+  background: rgba(27, 104, 219, 0.14);
+  border: 2px solid #1360b9;
+  box-shadow: 0 0 0 1px white;
+  min-width: 2px;
+  min-height: 2px;
+}
+.fc-rect i,
+.fc-dot {
+  display: inline-grid;
+  place-items: center;
+  font:
+    600 12px/1 system-ui,
+    sans-serif;
+  color: white;
+  padding: 2px;
+  min-width: 20px;
+  height: 20px;
+  background: #155caf;
+}
+.fc-rect i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.fc-dot {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px white,
+    0 1px 6px #17203880;
+  transform: translate(-50%, -50%);
+}
+.fc-dot.fc-start {
+  min-width: 10px;
+  height: 10px;
+}
+.fc-dot.fc-hit {
+  background: #076953;
+}
+.fc-dot.fc-miss {
+  background: #b1340c;
+}
+.fc-cursor {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #163fd2;
+  box-shadow:
+    0 0 0 1px white,
+    inset 0 0 0 1px white;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.fc-cursor::after {
+  content: '';
+  width: 3px;
+  height: 3px;
+  background: #163fd2;
+  box-shadow: 0 0 0 1px white;
+  border-radius: 50%;
+}
+.fc-handoff {
+  max-width: 520px;
+  margin: clamp(12px, 8vh, 80px) auto;
+}
+.fc-handoff > svg {
+  color: var(--rust);
+  margin-block: 10px;
+}
+.fc-question {
+  font-size: 1.3rem;
+  font-weight: 650;
+  color: #1a212e;
+}
+.fc-dialog .fc-foot,
+.fc-handoff .ds-actions,
+.fc-heading {
+  margin: 20px 0 14px;
+}
+.fc-dialog .fc-run .ds-between {
+  margin-bottom: 6px;
+  gap: 2px 20px;
+}
+.fc-dialog .fc-run h3 {
+  margin: 0;
+  flex: 1 1 260px;
+}
+.fc-dialog .fc-run p {
+  margin-top: 0;
+}
+.fc-run .fc-image {
+  box-shadow: 0 0 0 1px var(--line);
+  margin-top: 14px;
+}
+.fc-results {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  margin: 16px 0;
+}
+.fc-results section {
+  padding: clamp(12px, 2vw, 22px);
+  background: #f6f7f9;
+  border-radius: 8px;
+}
+.fc-results h4 {
+  margin: 0 0 12px;
+  color: var(--rust);
+}
+.fc-results .fc-stat + .fc-stat {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.fc-stat dl {
+  margin: 4px 0 0;
+}
+.fc-stat dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  line-height: 1.8;
+}
+.fc-stat dt {
+  color: #505766;
+}
+.fc-stat dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  margin: 0;
+}
+.fc-list ol {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  max-height: 42dvh;
+  overflow: auto;
+}
+.fc-list li {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.fc-list li p {
+  font-variant-numeric: tabular-nums;
+}
+.fc-list small {
+  color: #535967;
+}
+.fc-dialog .fc-text {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+}
+.fc-body .ds-field {
+  margin-top: 14px;
+}
+.fc-dialog .ds-segment {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.fc-dialog .ds-segment button {
+  white-space: normal;
+  min-height: 40px;
+  white-space: normal;
+}
+.fc-dialog .fc-two .ds-between {
+  flex-wrap: wrap;
+}
+.fc-dialog .ds-dbody:has(.fc-body) {
+  container-type: inline-size;
+  container-name: fc-test;
+}
+@container fc-test (max-width:45rem) {
+  .fc-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fc-dialog .fc-pad {
+    max-height: 48dvh;
+    padding: 4px;
+    scrollbar-gutter: auto;
+  }
+  .fc-dialog .fc-body .ds-actions {
+    gap: 8px;
+  }
+  .fc-dialog .fc-body h3 {
+    font-size: 1.05rem;
+  }
+  .fc-dialog .fc-first {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .fc-dialog .fc-tools {
+    gap: 7px;
+  }
+  .fc-dialog .fc-foot {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .fc-dialog .fc-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 460px) {
+  .review .rv-back {
+    gap: 3px 9px;
+  }
+  .review .rv-back > span {
+    font-size: 0.78rem;
+  }
+  .fc-dialog .fc-body .fc-run .ds-between {
+    flex-wrap: wrap;
+  }
+}
+.fc-pad:focus-visible,
+.fc-list ol:focus-visible {
+  outline: 3px solid #634bbc;
+  outline-offset: 3px;
+}

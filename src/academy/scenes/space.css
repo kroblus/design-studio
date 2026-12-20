@@ -1,0 +1,709 @@
+/* Isolated course specimens. Layout examples can also appear in a narrow comparison pane. */
+.spx {
+  --spx-fg: #1b3530;
+  --spx-muted: #526b65;
+  --spx-ink: #166553;
+  --spx-line: #dae4df;
+  --spx-light: #edf6f1;
+  --spx-serif: 'Songti SC', STSong, SimSun, 'Noto Serif CJK SC', 'Noto Serif SC', serif;
+  --spx-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  container: spx / inline-size;
+  color: var(--spx-fg);
+  font-family: var(--spx-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-variant-numeric: normal;
+  background: #fff;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.spx *,
+.spx *::before,
+.spx *::after {
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+.spx :is(dl, dt, dd, p) {
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+  color: inherit;
+}
+.spx .spx-pane {
+  padding: clamp(14px, 5cqi, 24px);
+}
+.spx .spx-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+.spx .spx-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.spx .spx-count,
+.spx .spx-sub {
+  font-size: 0.875rem;
+  color: var(--spx-muted);
+  line-height: 1.55;
+}
+.spx .spx-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--spx-ink);
+  font-weight: 650;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--spx-line);
+}
+.spx .spx-ribbon svg,
+.spx .spx-shipping svg,
+.spx .spx-answer svg {
+  flex-shrink: 0;
+}
+
+/* 11 — the edge of a numeric column */
+.spx-11 .spx-heading {
+  margin-block-end: 4px;
+}
+.spx-11 .spx-sub {
+  margin-block-end: 10px;
+}
+.spx-11 .spx-facility {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  border-block-start: 1px solid var(--spx-line);
+  padding-block: 13px;
+}
+.spx-11 .spx-facility:last-child {
+  padding-block-end: 3px;
+}
+.spx-11 .spx-facility strong {
+  font-weight: 600;
+}
+.spx-11 .spx-facility-distance {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--spx-muted);
+  font-size: 0.875rem;
+  margin-block-start: 4px;
+}
+.spx-11 .spx-fee {
+  font-size: 1.04rem;
+  font-weight: 650;
+  color: var(--spx-ink);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  max-inline-size: 49%;
+  text-align: end;
+}
+.spx-11[data-variant='1'] .spx-fee {
+  margin-inline-start: auto;
+}
+@container spx (max-width: 13rem) {
+  .spx-11 .spx-facility {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .spx-11 .spx-fee {
+    max-inline-size: none;
+  }
+}
+
+/* 12 — fixed total spacing, redistributed */
+.spx-12 .spx-pairs {
+  display: grid;
+  gap: 14px;
+  padding-block: 14px 3px;
+}
+.spx-12 .spx-pairs > div {
+  display: grid;
+  gap: 14px;
+}
+.spx-12[data-variant='1'] .spx-pairs {
+  gap: 26px;
+}
+.spx-12[data-variant='1'] .spx-pairs > div {
+  gap: 6px;
+}
+.spx-12 .spx-pairs dt {
+  font-weight: 600;
+}
+.spx-12 .spx-answer {
+  display: flex;
+  color: var(--spx-ink);
+  align-items: center;
+  gap: 6px;
+}
+.spx-12 .spx-aside {
+  display: block;
+  padding-inline-start: 22px;
+  margin-block-start: 2px;
+}
+
+/* 13 — the same product and crop, two proportions */
+.spx-13 {
+  --spx-fg: #332e24;
+  --spx-muted: #655845;
+  --spx-line: #e8e2d7;
+  background: #fffdfa;
+}
+.spx-13 .spx-count {
+  color: #9a572d;
+  font-weight: 600;
+}
+.spx-13 .spx-basket {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  align-items: center;
+  column-gap: 14px;
+  margin-block-start: 14px;
+  padding-block: 20px;
+  border-block: 1px solid var(--spx-line);
+}
+.spx-13[data-variant='1'] .spx-basket {
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+}
+.spx-13 .spx-teapot {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 5px;
+}
+.spx-13 .spx-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--spx-muted);
+}
+.spx-13 .spx-desc strong {
+  font-family: var(--spx-serif);
+  font-size: 1.125rem;
+  color: var(--spx-fg);
+  margin-block-end: 3px;
+}
+.spx-13 .spx-desc > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-block-start: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.spx-13 .spx-desc b {
+  font-size: 1rem;
+  color: var(--spx-fg);
+}
+.spx-13 .spx-shipping {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-block-start: 16px;
+  font-size: 0.875rem;
+  color: var(--spx-muted);
+}
+.spx-13 .spx-shipping svg {
+  margin-block-start: 2px;
+}
+@container spx (max-width: 13rem) {
+  .spx-13 .spx-basket,
+  .spx-13[data-variant='1'] .spx-basket {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  .spx-13 .spx-teapot {
+    width: 52%;
+  }
+  .spx-13[data-variant='1'] .spx-teapot {
+    width: 34%;
+  }
+}
+
+/* 14 — component width is independent of viewport width */
+.spx-14 {
+  --spx-fg: #242e44;
+  --spx-muted: #53617a;
+  --spx-line: #e0e4ed;
+  --spx-ink: #3e55a8;
+}
+.spx-14 .spx-dock {
+  background: #eef1f6;
+  padding: 12px;
+}
+.spx-14 .spx-agenda {
+  container: agenda / inline-size;
+  max-width: 22rem;
+  margin-inline: auto;
+  padding-inline: 12px;
+  border: 1px solid #dbe2ed;
+  border-radius: 6px;
+  background: #fff;
+}
+.spx-14[data-stress='true'] .spx-agenda {
+  max-width: 16rem;
+}
+.spx-14 .spx-ribbon {
+  padding-block: 14px;
+}
+.spx-14 .spx-task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 14px;
+  border-block-end: 1px solid var(--spx-line);
+}
+.spx-14 .spx-task strong {
+  font-weight: 550;
+}
+.spx-14 .spx-owner {
+  display: flex;
+  gap: 4px 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--spx-muted);
+}
+.spx-14 .spx-owner span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.spx-14 .spx-sub {
+  padding-block: 13px;
+}
+@container agenda (max-width:24em) {
+  .spx-14[data-variant='1'] .spx-task {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+@container agenda (max-width: 11rem) {
+  .spx-14 .spx-task {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    gap: 6px;
+  }
+  .spx-14 .spx-owner {
+    flex-wrap: wrap;
+  }
+  .spx-14 .spx-owner svg {
+    display: none;
+  }
+}
+
+/* 15 — just the vertical row padding changes */
+.spx-15 {
+  --spx-fg: #182d49;
+  --spx-ink: #2365ad;
+  --spx-muted: #4a607c;
+  --spx-line: #dde4eb;
+}
+.spx-15 .spx-heading {
+  margin-block-end: 14px;
+}
+.spx-15 .spx-queue {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+}
+.spx-15 .spx-queue > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3.5rem) minmax(0, 1fr) minmax(0, 3rem);
+  gap: 6px;
+  padding: 12px 5px;
+  border-block-end: 1px solid var(--spx-line);
+  align-items: start;
+}
+.spx-15 .spx-queue > div:first-child {
+  background: #f0f4f8;
+  font-size: 0.875rem;
+  padding-block: 6px;
+  color: var(--spx-muted);
+}
+.spx-15 .spx-queue > div > span:last-child {
+  text-align: end;
+}
+.spx-15 .spx-queue [role='cell']:first-child {
+  display: flex;
+  gap: 4px;
+  color: var(--spx-ink);
+  align-items: center;
+}
+.spx-15[data-variant='1'] .spx-queue > div:not(:first-child) {
+  padding-block: 5px;
+}
+@container spx (max-width:14rem) {
+  .spx-15 .spx-queue > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 4px;
+  }
+  .spx-15 .spx-queue > div > span:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+
+/* 16 — dates remain in the same business order */
+.spx-16 .spx-notice {
+  padding-block: 14px;
+}
+.spx-16 .spx-notice .spx-sub {
+  margin-block-start: 5px;
+}
+.spx-16 .spx-deadlines > div {
+  border-block-start: 1px solid var(--spx-line);
+  padding-block: 11px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.spx-16 .spx-deadlines dt {
+  font-size: 0.875rem;
+  color: var(--spx-muted);
+}
+.spx-16 .spx-deadlines dd {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.spx-16 .spx-deadlines dd span {
+  display: block;
+}
+.spx-16[data-first='true'] [data-kind='deadline'] {
+  font-size: 1.2rem;
+}
+.spx-16[data-second='true'] [data-kind='deadline'] {
+  font-weight: 700;
+}
+
+/* 17 — the same prose and paragraph spacing */
+.spx-17 {
+  background: #fbf8ef;
+  --spx-fg: #343124;
+  --spx-muted: #686148;
+  --spx-line: #e3dac8;
+}
+.spx-17 .spx-reading-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block-end: 13px;
+  color: var(--spx-muted);
+  font-size: 0.875rem;
+  border-block-end: 1px solid var(--spx-line);
+}
+.spx-17 .spx-prose {
+  line-height: 1.45;
+  margin-block-start: 16px;
+  font-size: 1rem;
+  font-family: var(--spx-serif);
+  letter-spacing: normal;
+  line-break: strict;
+}
+.spx-17 .spx-prose p {
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  text-wrap: wrap;
+}
+.spx-17 .spx-prose > p + p {
+  margin-block-start: 1em;
+}
+.spx-17[data-variant='1'] .spx-prose {
+  line-height: 1.85;
+}
+.spx-17[data-stress='true'] .spx-prose {
+  font-size: 1.5rem;
+}
+
+/* 18 — Chinese copy, Latin names and a copyable code */
+.spx-18 {
+  --spx-fg: #302840;
+  --spx-muted: #625572;
+  --spx-line: #e9e3ef;
+}
+.spx-18 .spx-event-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--spx-line);
+}
+.spx-18 .spx-calendar {
+  flex: 0 0 auto;
+  max-width: 40%;
+  background: #f0eafb;
+  color: #614096;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.spx-18 .spx-calendar b {
+  display: block;
+  font-size: 1.2rem;
+}
+.spx-18 .spx-event-body {
+  line-height: 1.75;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+}
+.spx-18 .spx-event-body p {
+  line-height: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  word-break: inherit;
+  text-wrap: wrap;
+  margin-block-start: 0.75em;
+}
+.spx-18 .spx-fragment {
+  color: #5b3c91;
+  font-weight: 600;
+}
+.spx-18[data-first='true'] .spx-event-body {
+  letter-spacing: normal;
+}
+.spx-18[data-second='true'] .spx-event-body {
+  line-break: strict;
+  word-break: normal;
+}
+.spx-18[data-second='true'] .spx-fragment {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: bottom;
+  overflow-wrap: anywhere;
+}
+
+/* 19 — showing an estimate alongside a source quote */
+.spx-19 .spx-estimate-note {
+  margin-block: 10px 16px;
+}
+.spx-19 .spx-heading {
+  padding-block-end: 6px;
+}
+.spx-19 .spx-quote {
+  display: flex;
+  gap: 4px 12px;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--spx-line);
+  padding-block: 12px;
+}
+.spx-19 .spx-quote strong {
+  font-weight: 550;
+}
+.spx-19 .spx-quote b {
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: auto;
+  font-size: 1.12rem;
+  color: var(--spx-ink);
+}
+.spx-19 .spx-quote .spx-sub {
+  margin-block-start: 2px;
+}
+.spx-19 .spx-quote:last-child {
+  padding-block-end: 3px;
+}
+
+/* 20 — index versus cover typography */
+.spx-20 {
+  --spx-fg: #183743;
+  --spx-muted: #4d656e;
+  --spx-line: #dce4e5;
+  background: #f7faf9;
+}
+.spx-20 .spx-book-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-block-end: 18px;
+  border-block-end: 1px solid var(--spx-line);
+}
+.spx-20 .spx-book-head svg {
+  width: 58px;
+  height: auto;
+  box-shadow: 2px 3px 5px #0b2e331a;
+}
+.spx-20 .spx-book-head strong {
+  display: block;
+  font-family: var(--spx-serif);
+  line-height: 1.5;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  margin-block-end: 6px;
+}
+.spx-20 .spx-chapters {
+  font-family: var(--spx-serif);
+  margin-block-start: 6px;
+}
+.spx-20 .spx-chapters > div {
+  display: flex;
+  align-items: baseline;
+  column-gap: 12px;
+  padding-block: 10px;
+}
+.spx-20 .spx-chapters > div > span:last-child {
+  color: var(--spx-muted);
+  flex: 0 0 auto;
+  max-inline-size: 41%;
+}
+.spx-20[data-first='true'] .spx-chapters {
+  font-family: var(--spx-sans);
+}
+.spx-20[data-second='true'] .spx-chapters > div {
+  justify-content: space-between;
+}
+
+/* Local instruments are visually distinct from the simulated product. */
+.spx .spx-lens {
+  font-family: var(--spx-sans);
+  padding-inline: clamp(14px, 5cqi, 24px);
+  border-block-start: 1px solid #dce1e6;
+  font-size: 0.875rem;
+  color: #374b61;
+  background: #f6f8fa;
+}
+.spx .spx-lens button {
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #234f73;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.spx .spx-action {
+  width: 100%;
+}
+.spx .spx-action[aria-expanded='true'] {
+  color: #334151;
+}
+.spx .spx-trial[hidden] {
+  display: none;
+}
+.spx .spx-trial {
+  padding-block-end: 14px;
+}
+.spx .spx-trial p {
+  font-size: 0.875rem;
+  color: #425468;
+  line-height: 1.6;
+  text-align: start;
+}
+.spx .spx-trial label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  font-size: 0.875rem;
+  color: #21364e;
+}
+.spx .spx-trial label:has(input[type='range']) {
+  flex-wrap: wrap;
+}
+.spx .spx-trial input {
+  accent-color: #215b82;
+  margin: 0;
+}
+.spx .spx-trial input[type='range'] {
+  flex: 1 1 100px;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.spx .spx-trial input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+.spx .spx-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-block: 4px 10px;
+}
+.spx .spx-months button {
+  border-radius: 4px;
+  border: 1px solid #bacbd9;
+}
+.spx .spx-months button[aria-pressed='true'] {
+  color: white;
+  background: #234f73;
+  border-color: #234f73;
+}
+@media (hover: hover) {
+  .spx .spx-lens button:hover {
+    text-decoration: underline;
+  }
+}
+@container spx (max-width: 15rem) {
+  .spx .spx-months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spx-11[data-inspect='true'] .spx-facility {
+  position: relative;
+}
+.spx-11[data-inspect='true'] .spx-facility::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -2px;
+  border-inline-end: 1px dashed #a63818;
+}
+.spx-11[data-inspect='true'] .spx-fee {
+  outline: 1px solid #af865c;
+}
+.spx-12[data-inspect='true'] .spx-pairs > div,
+.spx-12[data-inspect='true'] dt {
+  position: relative;
+}
+.spx-12[data-inspect='true'] .spx-pairs > div + div::before,
+.spx-12[data-inspect='true'] dt::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 14px;
+  background: #dce7f4;
+}
+.spx-12[data-inspect='true'] .spx-pairs > div + div::before {
+  bottom: 100%;
+}
+.spx-12[data-inspect='true'] dt::after {
+  top: 100%;
+}
+.spx-12[data-inspect='true'][data-variant='1'] .spx-pairs > div + div::before {
+  height: 26px;
+}
+.spx-12[data-inspect='true'][data-variant='1'] dt::after {
+  height: 6px;
+}
+.spx-15[data-inspect='true'] .spx-queue svg {
+  visibility: hidden;
+}
+.spx-17[data-inspect='true'] .spx-prose p {
+  background-image: repeating-linear-gradient(transparent 0 calc(1lh - 1px), #b6aa8d calc(1lh - 1px) 1lh);
+}
